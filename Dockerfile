@@ -2,11 +2,17 @@ FROM python:3.10-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+# Копируем requirements.txt из папки backend
+COPY backend/requirements.txt .
+
+# Устанавливаем зависимости
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+# Копируем ВСЁ содержимое папки backend в текущую директорию (/app)
+COPY backend/ .
 
+# Открываем порт
 EXPOSE 8000
 
+# Запускаем приложение
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
